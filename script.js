@@ -374,13 +374,7 @@ function updateGroomingProgress() {
     $("#groomingProgressBar").style.width =
         `${percentage}%`;
 }
-const groomingTasksElement = $("#groomingTasks");
 
-if (groomingTasksElement) {
-    groomingTasksElement.addEventListener("change", () => {
-        saveGroomingChecklist();
-    });
-}
 $("#resetGrooming").addEventListener("click", () => {
     $$(".groom-task").forEach(task => {
         task.checked = false;
