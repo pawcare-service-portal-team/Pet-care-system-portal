@@ -4650,7 +4650,7 @@ $("#bookingForm").addEventListener("submit", () => {
 
 
 // Refresh if a saved request is removed.
-const savedRequestsList = $("#savedRequestsList");
+const savedRequestsList = $("#savedBookingRequestsList");
 
 if (savedRequestsList) {
     savedRequestsList.addEventListener("click", () => {
