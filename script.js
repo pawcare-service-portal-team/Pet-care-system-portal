@@ -666,11 +666,16 @@ $("#bookingForm").addEventListener("submit", event => {
     const petName = $("#bookingPetName").value.trim();
     const petType = $("#bookingPetType").value;
     const service = $("#bookingService").value;
-    const date = $("#bookingDate").value;
-    const notes = $("#bookingNotes").value.trim();
+const provider = $("#bookingProvider").value;
+const date = $("#bookingDate").value;
+const time = $("#bookingTime").value;
+const notes = $("#bookingNotes").value.trim();
 
 
-   if (!name || !email || !petName || !petType || !service) {
+  if (
+    !name || !email || !petName || !petType ||
+    !service || !provider || !date || !time
+) {
     showToast("Please complete all required booking fields.");
     return;
 }
@@ -696,13 +701,25 @@ if (date && date < getLocalDate()) {
         petName: petName,
         petType: petType,
         service: service,
-        date: date,
+provider: provider,
+date: date,
+time: time,
         notes: notes,
         status: "Saved",
         createdDate: getLocalDate()
     };
 
     const requests = getSavedBookingRequests();
+    const hasDuplicateBooking = requests.some(request =>
+    request.provider === provider &&
+    request.date === date &&
+    request.time === time
+);
+
+if (hasDuplicateBooking) {
+    showToast("That provider already has a request for this date and time. Please choose another slot.");
+    return;
+}
     requests.push(request);
 
     if (!saveSavedBookingRequests(requests)) {
