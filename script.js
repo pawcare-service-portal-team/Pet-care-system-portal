@@ -4418,7 +4418,27 @@ function renderSavedBookingRequests() {
                 </small>
 
                 <small>
-                    Status: ${escapeHTML(request.status || "Saved")}
+                    <small>
+    Status: ${escapeHTML(request.status || "Saved")}
+</small>
+
+<div class="button-row">
+    <button
+        type="button"
+        class="button outline-button"
+        data-booking-confirm="${escapeHTML(request.id)}"
+    >
+        Confirm
+    </button>
+
+    <button
+        type="button"
+        class="button outline-button"
+        data-booking-cancel="${escapeHTML(request.id)}"
+    >
+        Cancel
+    </button>
+</div>
                 </small>
 
                 ${
@@ -4430,7 +4450,40 @@ function renderSavedBookingRequests() {
         </article>
     `).join("");
 }
+$("#savedBookingRequestsList").addEventListener("click", event => {
+    const confirmButton = event.target.closest("[data-booking-confirm]");
+    const cancelButton = event.target.closest("[data-booking-cancel]");
 
+    if (!confirmButton && !cancelButton) return;
+
+    const requestId = confirmButton
+        ? confirmButton.dataset.bookingConfirm
+        : cancelButton.dataset.bookingCancel;
+
+    const requests = getSavedBookingRequests();
+    const request = requests.find(item => item.id === requestId);
+
+    if (!request) {
+        showToast("Could not find that service request.");
+        return;
+    }
+
+    if (request.status === "Cancelled") {
+        showToast("This request is already cancelled.");
+        return;
+    }
+
+    request.status = confirmButton ? "Confirmed" : "Cancelled";
+
+    if (saveSavedBookingRequests(requests)) {
+        renderSavedBookingRequests();
+        showToast(
+            confirmButton
+                ? "Service request confirmed."
+                : "Service request cancelled."
+        );
+    }
+});
 // Show previously saved requests when the website opens
 renderSavedBookingRequests();
 
