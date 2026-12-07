@@ -368,7 +368,12 @@
     <select id="reminderPetSelect" required></select>
 </label>
     <form id="careReminderForm" class="form-grid">
-
+<label>
+    Pet
+    <select id="reminderPetSelect" required>
+        <option value="">Add a pet profile first</option>
+    </select>
+</label>
         <label>
             Reminder
             <input
@@ -876,6 +881,12 @@
                 <p class="muted-text">
                     Check the tasks that are appropriate for your pet.
                 </p>
+                <label class="full-width">
+    Choose pet
+    <select id="groomingPetSelect">
+        <option value="">General Checklist</option>
+    </select>
+</label>
 
                 <div class="progress-info">
                     <span id="groomingProgressText">0 of 6 completed</span>
@@ -993,6 +1004,19 @@
                 <div id="trainingResult" class="result-box" aria-live="polite">
                     Your activity session will appear here.
                 </div>
+                <div class="panel saved-activity-panel">
+    <div class="panel-heading">
+        <div>
+            <p class="panel-label">YOUR SAVED PLANS</p>
+            <h3>Activity Sessions</h3>
+        </div>
+        <span id="savedActivityCount" class="count-badge">0 sessions</span>
+    </div>
+
+    <div id="savedActivitySessions" class="records-list" aria-live="polite">
+        <p class="muted-text">No saved sessions yet.</p>
+    </div>
+</div>
                 <div class="saved-plans-section">
     <div class="records-heading">
         <h4>Saved Activity Sessions</h4>
